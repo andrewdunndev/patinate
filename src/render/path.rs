@@ -13,7 +13,7 @@
 
 use std::fmt::Write as _;
 
-use geo::algorithm::SimplifyIdx;
+use geo::algorithm::Simplify;
 use geo::{Coord, LineString};
 
 /// Margin, in viewbox units, past the edge before a line counts as
@@ -221,19 +221,20 @@ fn push_clear(
     keep: Option<KeepOut>,
     out: &mut Vec<(f64, f64)>,
 ) {
-    if let Some(k) = keep {
-        if j > i + 1 && seg_dist(pts[i], pts[j], k.center) < k.radius + k.slack / 2.0 {
-            let dist = |m: &usize| {
-                let p = pts[*m];
-                (p.0 - k.center.0).hypot(p.1 - k.center.1)
-            };
-            let m = (i + 1..j)
-                .min_by(|a, b| dist(a).total_cmp(&dist(b)))
-                .expect("j > i + 1");
-            push_clear(pts, i, m, keep, out);
-            push_clear(pts, m, j, keep, out);
-            return;
-        }
+    if let Some(k) = keep
+        && j > i + 1
+        && seg_dist(pts[i], pts[j], k.center) < k.radius + k.slack / 2.0
+    {
+        let dist = |m: &usize| {
+            let p = pts[*m];
+            (p.0 - k.center.0).hypot(p.1 - k.center.1)
+        };
+        let m = (i + 1..j)
+            .min_by(|a, b| dist(a).total_cmp(&dist(b)))
+            .expect("j > i + 1");
+        push_clear(pts, i, m, keep, out);
+        push_clear(pts, m, j, keep, out);
+        return;
     }
     out.push(pts[j]);
 }

@@ -116,18 +116,18 @@ pub fn list_activities(
         sql.push_str(" AND athlete_id = ?");
         bound.push(Value::Integer(id));
     }
-    if let Some(types) = types {
-        if !types.is_empty() {
-            sql.push_str(" AND activity_type IN (");
-            for (i, t) in types.iter().enumerate() {
-                if i > 0 {
-                    sql.push(',');
-                }
-                sql.push('?');
-                bound.push(Value::Text(t.as_data_attr().to_string()));
+    if let Some(types) = types
+        && !types.is_empty()
+    {
+        sql.push_str(" AND activity_type IN (");
+        for (i, t) in types.iter().enumerate() {
+            if i > 0 {
+                sql.push(',');
             }
-            sql.push(')');
+            sql.push('?');
+            bound.push(Value::Text(t.as_data_attr().to_string()));
         }
+        sql.push(')');
     }
     if let Some(since) = since {
         sql.push_str(" AND start_date >= ?");

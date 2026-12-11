@@ -42,18 +42,18 @@ pub fn default_cache_path() -> Result<PathBuf> {
 /// database's mode. Other existing `--cache` parents are left alone.
 pub fn open(path: impl AsRef<Path>) -> Result<Connection> {
     let path = path.as_ref();
-    if let Some(parent) = path.parent() {
-        if !parent.as_os_str().is_empty() {
-            let own = ProjectDirs::from("dev", "dunn", "patinate")
-                .is_some_and(|d| d.data_dir() == parent);
-            create_private_dir(parent, own).with_context(|| {
-                format!(
-                    "could not create cache directory {parent:?}. \
+    if let Some(parent) = path.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        let own =
+            ProjectDirs::from("dev", "dunn", "patinate").is_some_and(|d| d.data_dir() == parent);
+        create_private_dir(parent, own).with_context(|| {
+            format!(
+                "could not create cache directory {parent:?}. \
                      Check filesystem permissions or pick a different \
                      `--cache` path."
-                )
-            })?;
-        }
+            )
+        })?;
     }
     make_private_file(path)
         .with_context(|| format!("could not restrict the cache database {path:?} to 0600"))?;

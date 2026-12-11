@@ -610,13 +610,12 @@ async fn resolve_access_token(
         .flatten();
 
     // 1. Cached access token still comfortably valid → reuse it.
-    if let Some(c) = &cached {
-        if let (Some(tok), Some(exp)) = (&c.access_token, c.access_expires_at) {
-            if exp > Utc::now() + Duration::minutes(5) {
-                tracing::debug!(athlete_id = c.athlete_id, "using cached access token");
-                return Ok(tok.clone());
-            }
-        }
+    if let Some(c) = &cached
+        && let (Some(tok), Some(exp)) = (&c.access_token, c.access_expires_at)
+        && exp > Utc::now() + Duration::minutes(5)
+    {
+        tracing::debug!(athlete_id = c.athlete_id, "using cached access token");
+        return Ok(tok.clone());
     }
 
     // 2. Env-supplied access token shortcut. Only applies when we
