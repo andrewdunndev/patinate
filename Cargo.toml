@@ -2,7 +2,7 @@
 name = "patinate"
 version = "0.2.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.88"
 authors = ["Andrew G. Dunn <andrew@dunn.dev>"]
 description = "Render Strava activity into stylized heatmap posters and inline SVG. Real polyline-circle obfuscation. Privacy flags for shippable renders."
 repository = "https://gitlab.com/dunn.dev/patinate"
