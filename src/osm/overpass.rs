@@ -238,12 +238,12 @@ pub async fn fetch(client: &reqwest::Client, params: &FetchParams) -> Result<Fet
         )
     })?;
 
-    if let Some(parent) = params.out.parent() {
-        if !parent.as_os_str().is_empty() {
-            tokio::fs::create_dir_all(parent)
-                .await
-                .with_context(|| format!("could not create parent directory {:?}", parent))?;
-        }
+    if let Some(parent) = params.out.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        tokio::fs::create_dir_all(parent)
+            .await
+            .with_context(|| format!("could not create parent directory {:?}", parent))?;
     }
     // Atomic write: tmp + rename. The OSM payload is multi-MB; a kill
     // mid-write would leave a truncated file that the loader's gzip

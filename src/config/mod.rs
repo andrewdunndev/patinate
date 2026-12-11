@@ -109,11 +109,11 @@ pub fn load(path: impl AsRef<Path>) -> Result<ValidatedConfig> {
     // The user file is optional and partial: typical use is just a
     // [strava] block holding secrets that shouldn't live in any repo.
     let mut figment = Figment::new().merge(Toml::file(path));
-    if let Some(user_path) = user_config_path() {
-        if user_path.exists() {
-            tracing::debug!(user_config = %user_path.display(), "merging user config");
-            figment = figment.merge(Toml::file(user_path));
-        }
+    if let Some(user_path) = user_config_path()
+        && user_path.exists()
+    {
+        tracing::debug!(user_config = %user_path.display(), "merging user config");
+        figment = figment.merge(Toml::file(user_path));
     }
     figment = figment.merge(Env::prefixed("PATINATE_").split("__"));
 

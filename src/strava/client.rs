@@ -148,16 +148,17 @@ impl StravaClient {
             }
 
             // Back off if we're close to the 15-minute ceiling.
-            if let (Some((used15, _)), Some((limit15, _))) = (usage, limit) {
-                if limit15 > 0 && used15 + RATE_LIMIT_HEADROOM >= limit15 {
-                    tracing::warn!(
-                        used = used15,
-                        limit = limit15,
-                        "approaching Strava 15-min rate limit; sleeping {:?}",
-                        RATE_LIMIT_BACKOFF
-                    );
-                    tokio::time::sleep(RATE_LIMIT_BACKOFF).await;
-                }
+            if let (Some((used15, _)), Some((limit15, _))) = (usage, limit)
+                && limit15 > 0
+                && used15 + RATE_LIMIT_HEADROOM >= limit15
+            {
+                tracing::warn!(
+                    used = used15,
+                    limit = limit15,
+                    "approaching Strava 15-min rate limit; sleeping {:?}",
+                    RATE_LIMIT_BACKOFF
+                );
+                tokio::time::sleep(RATE_LIMIT_BACKOFF).await;
             }
 
             page += 1;

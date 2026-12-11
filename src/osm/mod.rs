@@ -146,14 +146,14 @@ fn classify_way(way: &WayElement, bm: &mut Basemap) {
     if way.geometry.is_empty() {
         return;
     }
-    if let Some(highway) = way.tags.get("highway") {
-        if let Some(tier) = RoadTier::from_osm_highway(highway) {
-            bm.roads.push(Road {
-                tier,
-                geometry: way.geometry.clone(),
-            });
-            return;
-        }
+    if let Some(highway) = way.tags.get("highway")
+        && let Some(tier) = RoadTier::from_osm_highway(highway)
+    {
+        bm.roads.push(Road {
+            tier,
+            geometry: way.geometry.clone(),
+        });
+        return;
     }
     if way.tags.get("natural").map(|s| s.as_str()) == Some("water") {
         bm.water_polygons.push(way.geometry.clone());
