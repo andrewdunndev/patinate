@@ -13,7 +13,7 @@
 
 use std::fmt::Write as _;
 
-use geo::algorithm::SimplifyIdx;
+use geo::algorithm::Simplify;
 use geo::{Coord, LineString};
 
 /// Margin, in viewbox units, past the edge before a line counts as
