@@ -463,6 +463,8 @@ mod tests {
     #[tokio::test]
     #[ignore = "needs the network"]
     async fn https_verifies_with_ring_provider() {
+        // drop this allow once aws-lc darwin link passes or rustls 0.24 lands.
+        #[allow(deprecated)]
         let _ = rustls::crypto::ring::default_provider().install_default();
         let client = http_client().expect("client builds");
         let status = client
