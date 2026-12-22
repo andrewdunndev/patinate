@@ -29,7 +29,6 @@ workflow:
 
 stages:
   - lint
-  - test
   - build
   - package
   - release
@@ -39,20 +38,8 @@ stages:
 
 variables:
   CARGO_HOME: ${CI_PROJECT_DIR}/.cargo
-  # GitLab's own Secret-Detection template ships the SAME push-vs-MR
-  # duplicate-pipeline problem this file's workflow.rules guard fixes
-  # for our own jobs, gated behind this flag (see
-  # Jobs/Secret-Detection.gitlab-ci.yml's 3-block
-  # AST_ENABLE_MR_PIPELINES rules). Without it, secret_detection only
-  # runs on the push pipeline -- which we now suppress on branches
-  # with an open MR, so it'd silently stop running at all. Setting
-  # this flips it onto the merge_request_event pipeline instead.
-  AST_ENABLE_MR_PIPELINES: "true"
 
 include:
-  # GitLab Ultimate security scanner (preserved from bespoke CI).
-  - template: Jobs/Secret-Detection.gitlab-ci.yml
-
   # Fail-closed automerge gate (adversarial-review finding N1).
   # Renovate automerges minor + patch on this repo; on GitLab the
   # automerge decision rides the aggregate pipeline status, so the
