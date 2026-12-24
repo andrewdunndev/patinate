@@ -70,7 +70,7 @@ themes: _fixture-env release
 site: _fixture-env release
     mkdir -p public
     {{render}} --theme cycle_heat --web --transparent-bg --out public/heatmap-web.svg
-    cp examples/site/index.html public/index.html
+    cp -r examples/site/index.html examples/site/fonts.css examples/site/fonts public/
 
 # refresh the press's live plate and the gallery plates web/ serves
 web: _fixture-env release
@@ -93,4 +93,5 @@ check-pixels:
 
 # remove generated artifacts under assets/ and public/
 clean:
-    rm -f assets/example-*.png assets/themes/*.png public/index.html public/heatmap-web.svg
+    rm -f assets/example-*.png assets/themes/*.png public/index.html public/heatmap-web.svg public/fonts.css
+    rm -rf public/fonts
